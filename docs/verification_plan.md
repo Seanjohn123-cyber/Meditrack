@@ -19,12 +19,12 @@
 
 | Subsystem Owner | Testbench File | Target Module | Mandatory Test Cases |
 | :--- | :--- | :--- | :--- |
-| **Person 1** | `tb/unit/tb_config_interface.v` | `config_interface` | Valid write, out-of-range hours (>23), out-of-range minutes (>59), invalid slot indices, reset clears state, back-to-back configuration writes. |
-| **Person 1** | `tb/unit/tb_schedule_memory.v` | `schedule_memory` | Write then readback, overwrite existing slot, write during read stability, reset clears all 12 enable bits. |
+| **Person 1** | `tb/unit/tb_config_interface.v` | `config_interface` | Valid write, out-of-range days (>6), out-of-range hours (>23), out-of-range minutes (>59), invalid slot indices (>=15), reset clears state, back-to-back configuration writes. |
+| **Person 1** | `tb/unit/tb_schedule_memory.v` | `schedule_memory` | Write then readback, overwrite existing slot, write during read stability, reset clears all 15 enable bits. |
 | **Person 1** | `tb/unit/tb_caregiver_interface.v` | `caregiver_interface` | `comm_ready` low with payload held stable, `comm_ready` toggling, FIFO full & overflow detection, burst of 3 records, reset mid-transfer. |
-| **Person 2** | `tb/unit/tb_timer_unit.v` | `timer_unit` | Tick spacing, 59->00 minute rollover, 23:59->00:00 midnight rollover, time load preset, asynchronous reset. |
-| **Person 2** | `tb/unit/tb_schedule_matcher.v` | `schedule_matcher` | Single match, simultaneous matches (2 and all 12 slots), disabled slot suppression, same-minute no-retrigger lock, midnight slot matching, next-day re-arm. |
-| **Person 3** | `tb/unit/tb_event_queue.v` | `event_queue` | Empty queue status, single enqueue, simultaneous enqueue from due vector, fill to capacity (12 entries), overflow flag, simultaneous enqueue and dequeue in same cycle, head slot stability while awaiting accept. |
+| **Person 2** | `tb/unit/tb_timer_unit.v` | `timer_unit` | Tick spacing, 59->00 minute rollover, 23:59->00:00 midnight rollover, Day 6->0 weekly rollover, 1-cycle time load strobe, asynchronous reset. |
+| **Person 2** | `tb/unit/tb_schedule_matcher.v` | `schedule_matcher` | Single match, simultaneous matches (2 and all 15 slots), disabled slot suppression, same-minute no-retrigger lock, midnight slot matching, next-week re-arm. |
+| **Person 3** | `tb/unit/tb_event_queue.v` | `event_queue` | Empty queue status, single enqueue, simultaneous enqueue from due vector, fill to capacity (15 entries), overflow flag, simultaneous enqueue and dequeue in same cycle, head slot stability while awaiting accept. |
 | **Person 3** | `tb/unit/tb_dose_tracker.v` | `dose_tracker` | Each pulse type alone (`start`, `ack`, `missed`), long idle periods with zero counter drift, same-cycle pulses of different types, 8-bit saturation at 255, asynchronous reset. |
 | **Person 4** | `tb/unit/tb_acknowledgement_unit.v` | `acknowledgement_unit` | Input contact bounce rejection, long continuous button hold (yields exactly one 1-cycle pulse), repeated quick presses, asynchronous reset. |
 | **Person 4** | `tb/unit/tb_missed_dose_detector.v` | `missed_dose_detector` | Timeout fires once exactly at `TIMEOUT_CYCLES`, early reminder termination resets counter, immediate back-to-back reminder resets, reset clears counter. |
